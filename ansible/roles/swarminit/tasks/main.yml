@@ -1,0 +1,6 @@
+---
+- name: Инициализация Swarm
+  ignore_errors: yes
+  shell: docker swarm init --advertise-addr {{ ansible_default_ipv4.address }}
+
+

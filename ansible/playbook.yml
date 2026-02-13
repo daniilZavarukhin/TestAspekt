@@ -1,0 +1,24 @@
+# vault pass: 1234567890
+---
+- name: MobilePark
+  hosts: all
+  gather_facts: true
+  become: true
+  roles:
+  - common
+  - create
+
+- name: swarm init manager
+  hosts: manager
+  gather_facts: true
+  become: true
+  roles:
+  - swarminit
+
+- name: swarm init worker
+  hosts: worker
+  become: true
+  vars:
+    manager_ip: "{{ groups['manager'][0] }}"
+  roles:
+  - swarmworker

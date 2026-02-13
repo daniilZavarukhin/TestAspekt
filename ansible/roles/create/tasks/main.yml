@@ -1,0 +1,65 @@
+---
+- name: "Create admin-1"
+  user:
+    name: admin-1
+    system: false
+    append: true
+    groups: "{{ su_group }}"
+    shell: /bin/bash
+    create_home: true
+    password: "{{ password_admin1 }}"
+    state: present
+  become: true
+
+- name: "Create admin-2"
+  user:
+    name: admin-2
+    system: false
+    append: true
+    groups: "{{ su_group }}"
+    shell: /bin/bash
+    create_home: true
+    password: "{{ password_admin2 }}"
+    state: present
+  become: true
+
+- name: "Create admin-3"
+  user:
+    name: admin-3
+    system: false
+    append: true
+    groups: "{{ su_group }}"
+    shell: /bin/bash
+    create_home: true
+    password: "{{ password_admin3 }}"
+    state: present
+  become: true
+
+- name: "Create ansible"
+  user:
+    name: ansible
+    password_lock: true
+    expires: -1
+    system: true
+    append: true
+    create_home: false
+    shell: /usr/bin/nologin
+    state: present
+  become: true
+
+- name: "Create autodeploy"
+  user:
+    name: autodeploy
+    password_lock: true
+    expires: -1
+    system: true
+    append: true
+    create_home: false
+    shell: /usr/bin/nologin
+    state: present
+  become: true
+
+
+
+
+

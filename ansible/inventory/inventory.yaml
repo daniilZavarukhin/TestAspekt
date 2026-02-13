@@ -1,0 +1,8 @@
+all:
+  children:
+    manager:
+      hosts:
+        server1:
+    worker:
+      hosts:
+        server2:

@@ -1,0 +1,21 @@
+---
+- name: "install docker"
+  apt:
+    name: "docker.io={{ docker_version }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 86400
+  become: true
+
+- name: "install packages"
+  apt:
+    name: "{{ item }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 86400
+  become: true
+  loop:
+    - mc
+    - ncdu
+    - cifs-utils
+    - nfs-common
